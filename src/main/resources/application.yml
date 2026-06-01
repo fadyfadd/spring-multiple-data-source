@@ -1,0 +1,31 @@
+spring:
+    primary-jpa:
+        show-sql: true
+        properties:
+            hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+            hibernate.format_sql: true
+            hibernate.hbm2ddl.auto: update
+    secondary-jpa:
+        show-sql: true
+        properties:
+            hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+            hibernate.format_sql: true
+            hibernate.hbm2ddl.auto: update
+    datasource:
+        primary:
+            jdbc-url: jdbc:postgresql://localhost:5432/primary_db
+            username: postgres
+            password: postgres
+            driver-class-name: org.postgresql.Driver
+        secondary:
+            jdbc-url: jdbc:postgresql://localhost:5432/secondary_db
+            username: postgres
+            password: postgres
+            driver-class-name: org.postgresql.Driver
+    application:
+        name: spring-multiple-data-source
+logging:
+    level:
+        org.springframework.boot: DEBUG
+        org.hibernate.SQL: DEBUG
+        org.hibernate.orm.results: TRACE
